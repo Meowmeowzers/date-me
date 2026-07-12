@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Me?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="grayscale">
+
+	<div id="hearts" class="hearts">
+		<span>❤</span>
+		<span>💕</span>
+		<span>💖</span>
+		<span>💗</span>
+		<span>❤</span>
+		<span>💕</span>
+		<span>💖</span>
+		<span>💗</span>
+	</div>
+
+	<audio
+		id="music"
+		src="romantic.mp3"
+		loop>
+	</audio>
+
+	<main>
+
+		<section id="page1" class="page">
+			<h1 id="message">Will you go on a date with me? ❤️</h1>
+			<!-- <p>I promise it'll be fun.</p> -->
+
+			<div class="buttons">
+				<button id="yesBtn">YES ❤️</button>
+				<button id="noBtn">NO 😔</button>
+			</div>
+		</section>
+
+		<section id="page2" class="page hidden">
+			<h1>Yay! You said YES! ❤️</h1>
+			<p>Now let's plan our date.</p>
+			<h2>When are you free?</h2>
+
+			<div class="choices">
+				<label class="choice">
+					<input type="radio" name="schedule" value="Friday Evening">
+					🌇 Friday Evening
+				</label>
+
+				<label class="choice">
+					<input type="radio" name="schedule" value="Saturday">
+					☀️ Saturday
+				</label>
+
+				<label class="choice">
+					<input type="radio" name="schedule" value="Sunday">
+					🌸 Sunday
+				</label>
+
+				<label class="choice">
+					<input type="radio" name="schedule" value="Whenever you're free">
+					❤️ Whenever you're free
+				</label>
+			</div>
+
+			<p id="selectedText"></p>
+			<button id="scheduleNextBtn" disabled> Next ➜ </button>
+		</section>
+
+		<section id="page3" class="page hidden">
+			<h1>Let's Plan Our First Date ❤️</h1>
+			<p id="scheduleText"></p>
+			<br>
+			<h2>Where should I take you? 🥰</h2>
+
+			<div class="date-grid">
+
+				<div class="date-card"
+					data-title="Coffee Date ☕"
+					data-place="Coffee Shop"
+					data-desc="Coffee, cake, and endless conversations.">
+
+					<div class="emoji">☕</div>
+
+					<h3>Coffee Date</h3>
+
+					<p>
+						Coffee, cake, and endless conversations.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Pizza Night 🍕"
+					data-place="Pizza Restaurant"
+					data-desc="Let's share a pizza together!">
+
+					<div class="emoji">🍕</div>
+
+					<h3>Pizza Night</h3>
+
+					<p>
+						Let's share a pizza together!
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Cozy Ramen 🍜"
+					data-place="Japanese Restaurant"
+					data-desc="Warm ramen for a cozy date.">
+
+					<div class="emoji">🍜</div>
+
+					<h3>Cozy Ramen</h3>
+
+					<p>
+						Warm ramen for a cozy date.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Dinner & Movie 🎬"
+					data-place="Mall"
+					data-desc="Dinner first, movie after.">
+
+					<div class="emoji">🎬</div>
+					<h3>Dinner & Movie</h3>
+
+					<p>
+						Dinner first, movie after.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Arcade Date 🕹️"
+					data-place="Arcade"
+					data-desc="Let's compete, laugh, and win each other some prizes!">
+
+					<div class="emoji">🕹️</div>
+					<h3>Arcade Date</h3>
+
+					<p>
+						Games, prizes, and lots of laughs.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Ice Cream Date 🍦"
+					data-place="Ice Cream Shop"
+					data-desc="A sweet treat while walking around together.">
+
+					<div class="emoji">🍦</div>
+
+					<h3>Ice Cream Date</h3>
+
+					<p>
+						Sweet treats and a relaxing stroll.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Picnic Date 🧺"
+					data-place="Park"
+					data-desc="Fresh air, good food, and peaceful conversations.">
+
+					<div class="emoji">🧺</div>
+
+					<h3>Picnic Date</h3>
+
+					<p>
+						A relaxing afternoon outdoors.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Museum Date 🏛️"
+					data-place="Museum"
+					data-desc="Let's explore history and art together.">
+
+					<div class="emoji">🏛️</div>
+
+					<h3>Museum Date</h3>
+
+					<p>
+						Discover something new together.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Aquarium Date 🐠"
+					data-place="Aquarium"
+					data-desc="Enjoy colorful marine life and peaceful moments.">
+
+					<div class="emoji">🐠</div>
+
+					<h3>Aquarium Date</h3>
+
+					<p>
+						Explore the underwater world.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Sunset Walk 🌅"
+					data-place="Seaside or Park"
+					data-desc="Sometimes the best dates are simple.">
+
+					<div class="emoji">🌅</div>
+
+					<h3>Sunset Walk</h3>
+
+					<p>
+						Just us, a beautiful view, and good conversation.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Karaoke Date 🎤"
+					data-place="KTV"
+					data-desc="No judgment—just sing your heart out!">
+
+					<div class="emoji">🎤</div>
+
+					<h3>Karaoke Date</h3>
+
+					<p>
+						Sing our favorite songs together.
+					</p>
+
+				</div>
+
+				<div class="date-card"
+					data-title="Board Game Café ♟️"
+					data-place="Board Game Café"
+					data-desc="Let's play games and see who's more competitive.">
+
+					<div class="emoji">♟️</div>
+
+					<h3>Board Game Café</h3>
+
+					<p>
+						Strategy, snacks, and lots of fun.
+					</p>
+
+				</div>
+			</div>
+
+			<div class="summary">
+				<h2>❤️ Our Date Plan</h2>
+				<p id="chosenDate">No date selected yet.</p>
+			</div>
+
+			<button id="dateNextBtn" disabled>Continue ❤️</button>
+		</section>
+
+		<section id="page4" class="page hidden">
+			<h1>🎉 It's a Date! ❤️</h1>
+			<p>
+				Thank you for saying <strong>YES!</strong>
+				I can't wait to spend time with you.
+			</p>
+
+			<div class="contact-box">
+				<h2>Now let's make it happen! 💌</h2>
+				<p id="schedule"></p>
+				<p id="date"></p>
+				<p id="place"></p>
+				<br>
+				
+				<p>Message me whenever you're ready.</p>
+				<a href="https://t.me/Octo_Piss"><button>💬 Telegram</button></a>
+				<a href="https://instagram.com/levi.ackermanx27"><button>📷 Instagram</button></a>
+				<a href="mailto:meowmeow@email.com"><button>📧 Email</button></a>
+			</div>
+
+			<button id="restart">Ask Me Again ❤️</button>
+		</section>
+
+	</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
